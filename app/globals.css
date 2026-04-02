@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  SF Pro / Apple system font stack.
+  SF Pro is only available on Apple devices. On others, fallback to
+  Inter → system-ui → sans-serif which closely approximates it.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Mono&display=swap');
+
+/* ── Dark mode (macOS Dark / iOS Dark) ── */
+:root {
+  --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+
+  /* Apple Dark backgrounds */
+  --bg-primary:        0 0% 0%;       /* #000000 — iOS dark, macOS dark */
+  --bg-secondary:      0 0% 7%;       /* #111111 */
+  --bg-tertiary:       0 0% 11%;      /* #1c1c1e — iOS grouped bg */
+  --bg-elevated:       0 0% 14%;      /* #242424 — cards */
+  --bg-elevated-2:     0 0% 18%;      /* #2c2c2e — nested cards */
+
+  /* Apple system fills (dark) */
+  --fill-primary:      0 0% 100% / 0.08;
+  --fill-secondary:    0 0% 100% / 0.05;
+  --separator:         0 0% 100% / 0.12;
+
+  /* Apple Blue accent */
+  --accent-blue:       211 100% 57%;   /* #0A84FF — iOS Blue */
+  --accent-blue-dim:   211 100% 45%;
+  --accent-blue-glow:  rgba(10, 132, 255, 0.2);
+
+  /* Apple labels (dark) */
+  --label-primary:     0 0% 100%;
+  --label-secondary:   0 0% 100% / 0.6;
+  --label-tertiary:    0 0% 100% / 0.3;
+  --label-quaternary:  0 0% 100% / 0.18;
+
+  /* Mapped to shadcn tokens */
+  --background:        var(--bg-primary);
+  --foreground:        var(--label-primary);
+  --border:            0 0% 100% / 0.1;
+  --input:             0 0% 14%;
+  --ring:              211 100% 57%;
+  --primary:           211 100% 57%;
+  --primary-foreground:0 0% 100%;
+  --secondary:         0 0% 11%;
+  --secondary-foreground: 0 0% 100%;
+  --muted:             0 0% 14%;
+  --muted-foreground:  0 0% 60%;
+  --accent:            211 100% 57%;
+  --accent-foreground: 0 0% 100%;
+  --radius:            0.75rem;       /* Apple uses 12–16px radii */
+
+  /* Vibrancy / blur values */
+  --blur-thin:         blur(20px) saturate(180%);
+  --blur-regular:      blur(40px) saturate(180%);
+  --blur-thick:        blur(80px) saturate(200%);
+}
+
+/* ── Light mode (macOS Ventura/Sonoma · iOS 18 Light) ── */
+html.light {
+  --bg-primary:        0 0% 100%;     /* #ffffff */
+  --bg-secondary:      240 5% 96%;    /* #f2f2f7 — iOS system grouped */
+  --bg-tertiary:       240 5% 92%;    /* #e5e5ea */
+  --bg-elevated:       0 0% 100%;     /* cards sit on white */
+  --bg-elevated-2:     240 5% 96%;
+
+  --fill-primary:      0 0% 0% / 0.05;
+  --fill-secondary:    0 0% 0% / 0.03;
+  --separator:         0 0% 0% / 0.1;
+
+  --accent-blue:       211 100% 50%;  /* #007AFF — iOS Light Blue */
+  --accent-blue-dim:   211 100% 40%;
+  --accent-blue-glow:  rgba(0, 122, 255, 0.15);
+
+  --label-primary:     0 0% 0%;
+  --label-secondary:   0 0% 0% / 0.55;
+  --label-tertiary:    0 0% 0% / 0.3;
+  --label-quaternary:  0 0% 0% / 0.18;
+
+  --background:        var(--bg-secondary);
+  --foreground:        var(--label-primary);
+  --border:            0 0% 0% / 0.08;
+  --input:             0 0% 100%;
+  --ring:              211 100% 50%;
+  --primary:           211 100% 50%;
+  --primary-foreground:0 0% 100%;
+  --secondary:         240 5% 92%;
+  --secondary-foreground: 0 0% 0%;
+  --muted:             240 5% 92%;
+  --muted-foreground:  0 0% 45%;
+  --accent:            211 100% 50%;
+  --accent-foreground: 0 0% 100%;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth theme transition */
+body, body * {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+/* Don't interfere with Framer Motion */
+[data-framer-component-type], [style*="transform"] {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease !important;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--label-primary));
+  font-family: var(--font-sf);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Scrollbar — macOS style (thin, fades) */
+::-webkit-scrollbar { width: 8px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 50% / 0.3);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(0 0% 50% / 0.5); background-clip: content-box; border: 2px solid transparent; }
+
+/* Selection — Apple blue */
+::selection {
+  background: hsl(var(--accent-blue) / 0.25);
+  color: inherit;
+}
+
+/* ── Apple Vibrancy / Glass utility ── */
+@layer utilities {
+
+  /* macOS menubar-style glass */
+  .apple-glass-dark {
+    background: rgba(30, 30, 30, 0.72);
+    backdrop-filter: var(--blur-regular);
+    -webkit-backdrop-filter: var(--blur-regular);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .apple-glass-light {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: var(--blur-regular);
+    -webkit-backdrop-filter: var(--blur-regular);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* iOS-style card — grouped inset */
+  .ios-card {
+    background: hsl(var(--bg-elevated));
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* macOS-style window card */
+  .mac-card {
+    background: hsl(var(--bg-elevated));
+    border-radius: 14px;
+    border: 1px solid hsl(var(--separator));
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* SF Display — large title weight */
+  .sf-display {
+    font-family: var(--font-sf);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  /* SF rounded numerals */
+  .sf-numeral {
+    font-family: var(--font-sf);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+
+  /* Muted label text */
+  .label-secondary { color: hsl(var(--label-secondary)); }
+  .label-tertiary  { color: hsl(var(--label-tertiary)); }
+
+  /* Apple blue link */
+  .apple-link {
+    color: hsl(var(--accent-blue));
+    font-weight: 500;
+  }
+  .apple-link:hover { opacity: 0.8; }
+
+  /* iOS separator line */
+  .ios-separator {
+    border-color: hsl(var(--separator));
+  }
+
+  /* SF mono code */
+  .sf-mono {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    letter-spacing: 0;
+  }
+
+  /* Accent glow */
+  .blue-glow {
+    box-shadow: 0 0 0 4px var(--accent-blue-glow);
+  }
+
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+  .container-max {
+    @apply max-w-5xl mx-auto;
+  }
+
+  /* Keyframe for subtle availability pulse */
+  @keyframes pulse-blue {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(10,132,255,0.4); }
+    60%       { box-shadow: 0 0 0 6px rgba(10,132,255,0); }
+  }
+  .animate-pulse-blue { animation: pulse-blue 2.4s ease infinite; }
+
+  @keyframes scanline {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  .animate-scanline { animation: scanline 10s linear infinite; }
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to   { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to   { height: 0; }
+  }
+  .animate-accordion-down { animation: accordion-down 0.22s cubic-bezier(0.4,0,0.2,1); }
+  .animate-accordion-up   { animation: accordion-up   0.22s cubic-bezier(0.4,0,0.2,1); }
+}
