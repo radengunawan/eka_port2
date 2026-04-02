@@ -163,7 +163,12 @@ export const resumeData = {
         'Authored 5+ technical articles in English on algorithm design and system optimization, demonstrating strong communication skills for cross-functional collaboration.',
         'Targets engineering misconceptions and helps readers develop correct mental models for complex topics.',
       ],
-      tags: ['Python', 'Algorithms', 'Technical Writing', 'System Optimization'],
+      tags: [
+        'Python',
+        'Algorithms',
+        'Technical Writing',
+        'System Optimization',
+      ],
     },
   ],
 
@@ -200,6 +205,8 @@ export const resumeData = {
       name: 'Fajar Haryadi, Former Colleague',
       role: 'PhD Candidate - Bristol University, UK',
       initials: 'FH',
+      avatar: '/pic1.png', // ← add this
+      link: 'https://www.linkedin.com/in/fajar-haryadi-bb2885137/', // ← add this (or
     },
     {
       quote:
@@ -207,6 +214,8 @@ export const resumeData = {
       name: 'Dwinto Aji, Former Manager',
       role: 'PhD Candidate - NTUST, Taiwan',
       initials: 'DW',
+      avatar: '/pic2.png',
+      link: 'https://www.linkedin.com/in/dwinto-martri-aji-buana-129235a8/',
     },
     {
       quote:
@@ -214,6 +223,8 @@ export const resumeData = {
       name: 'Eric, Software Manager',
       role: 'Comtrend Corp., Taiwan',
       initials: 'EH',
+      avatar: '/pic3.png',
+      link: 'https://www.linkedin.com/in/eric-hsu-69065b33/',
     },
   ],
 
@@ -236,7 +247,7 @@ export const resumeData = {
     },
     {
       q: 'How do you approach field issue debugging?',
-      a: "I use Wireshark for packet-level analysis, systematic log investigation, and structured root cause analysis. At Comtrend, I consistently resolved customer field issues and implemented firmware patches achieving 99.9% uptime within 1–2 weeks of identification.",
+      a: 'I use Wireshark for packet-level analysis, systematic log investigation, and structured root cause analysis. At Comtrend, I consistently resolved customer field issues and implemented firmware patches achieving 99.9% uptime within 1–2 weeks of identification.',
     },
     {
       q: "What's your availability?",
@@ -254,17 +265,20 @@ export const resumeData = {
     {
       trait: 'Protocol Depth',
       me: 'Hands-on implementation of VLAN 802.1Q, QoS DSCP/p-bit, multicast, NAT, and iptables on resource-constrained telecom hardware — not just configuration',
-      other: 'May have theoretical networking knowledge without embedded implementation experience',
+      other:
+        'May have theoretical networking knowledge without embedded implementation experience',
     },
     {
       trait: 'Field Debugging',
       me: 'Resolves customer field issues with Wireshark packet capture and systematic RCA — achieving 99.9% firmware uptime within 1–2 weeks of issue identification',
-      other: 'May lack experience with production field issue triage and root cause analysis',
+      other:
+        'May lack experience with production field issue triage and root cause analysis',
     },
     {
       trait: 'Power Optimization',
       me: 'Reduced ONU device power to 54% of baseline via EEE, CPU frequency scaling, and Wi-Fi state logic — validated with a top-tier European telecom operator',
-      other: 'May not have experience optimizing power on constrained broadband hardware',
+      other:
+        'May not have experience optimizing power on constrained broadband hardware',
     },
     {
       trait: 'Cross-Domain Background',
