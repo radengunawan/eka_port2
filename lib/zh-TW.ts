@@ -199,6 +199,8 @@ export const zhData = {
       name: '前同事　Fajar Haryadi',
       role: '英国布里斯托大学博士候选人',
       initials: 'FH',
+      avatar: '/pic1.png', // ← add this
+      link: 'https://www.linkedin.com/in/fajar-haryadi-bb2885137/', // ← add this (or
     },
     {
       quote:
@@ -206,13 +208,17 @@ export const zhData = {
       name: '前主管　Dwinto Aji',
       role: '台湾科技大学博士候选人',
       initials: 'DW',
+      avatar: '/pic2.png',
+      link: 'https://www.linkedin.com/in/dwinto-martri-aji-buana-129235a8/',
     },
     {
       quote:
         '我曾有幸与 Eka 一同参与多个国际客户的专案合作。他做事一丝不苟，且是值得信赖的团队合作者。',
       name: '软件经理　Eric',
       role: '台湾康全公司（Comtrend Corp.）',
-      initials: 'EM',
+      initials: 'EH',
+      avatar: '/pic3.png',
+      link: 'https://www.linkedin.com/in/eric-hsu-69065b33/',
     },
   ],
 

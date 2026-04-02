@@ -207,6 +207,7 @@ export const resumeData = {
       initials: 'FH',
       avatar: '/pic1.png', // ← add this
       link: 'https://www.linkedin.com/in/fajar-haryadi-bb2885137/', // ← add this (or
+    
     },
     {
       quote:
@@ -216,6 +217,7 @@ export const resumeData = {
       initials: 'DW',
       avatar: '/pic2.png',
       link: 'https://www.linkedin.com/in/dwinto-martri-aji-buana-129235a8/',
+    
     },
     {
       quote:
@@ -225,6 +227,7 @@ export const resumeData = {
       initials: 'EH',
       avatar: '/pic3.png',
       link: 'https://www.linkedin.com/in/eric-hsu-69065b33/',
+    
     },
   ],
 
